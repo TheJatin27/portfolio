@@ -1,145 +1,182 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, Layers, X, Smartphone } from 'lucide-react';
+import { Globe, X, ExternalLink, Layers } from 'lucide-react';
 
-const REAL_MOBILE_PROJECTS = [
+const PROJECTS = [
   {
     id: 1,
-    title: "Farmers Kart",
-    desc: "An e-commerce mobile application allowing users to purchase fresh fruits and vegetables straight from localized farms.",
+    title: "TravelIN — Tourism Website",
+    desc: "A modern tourism website featuring destination listings, travel packages, image galleries, and smooth navigation for explorers.",
     features: [
-      "Optimized supply chain catalog navigation arrays",
-      "Real-time item filtering, basket processing, and localized caching",
-      "High-speed reactive data lookups matching vendor inventories"
+      "Destination discovery with mountain, forest & religious categories",
+      "Custom travel package builder and gallery modules",
+      "Fully responsive layout with animated hero sections",
     ],
-    tags: ["React Native", "Capacitor", "Node.js", "MongoDB"],
-    style: "bg-zinc-900/60",
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80"
+    tags: ["React.js", "Tailwind CSS", "Framer Motion"],
+    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+    accent: "#00F0FF",
   },
   {
     id: 2,
-    title: "ICSEIMPNOTES",
-    desc: "An advanced e-book and study material hub featuring interactive chapter summaries, itemized browsing, and secure processing.",
+    title: "Project Gamer's Arena",
+    desc: "A gaming community website with modern UI, game showcases, responsive layouts, and engaging interactive sections.",
     features: [
-      "Offline reading mode configurations with structured sync indices",
-      "Dynamic data queries optimizing responsive reading layouts",
-      "Highly stable, cross-device encrypted credential controls"
+      "Hero cinematic intro with animated text overlays",
+      "Game showcase grid with smooth hover animations",
+      "Community feeds, sign-up, and streaming sections",
     ],
-    tags: ["React.js", "Firebase", "Tailwind", "Cloud Storage"],
-    style: "bg-gradient-to-br from-purple-900/40 via-zinc-900 to-orange-900/40 text-white",
-    isSpecial: true,
-    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80"
+    tags: ["HTML5", "CSS3", "JavaScript"],
+    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
+    accent: "#FF00E5",
   },
   {
     id: 3,
-    title: "Travel Buddy",
-    desc: "Social travel networking platform built to safely connect global explorers and share custom itineraries seamlessly.",
+    title: "Modern Fashion E-commerce",
+    desc: "A responsive online shopping platform featuring product listings, category filtering, shopping cart, and checkout flow.",
     features: [
-      "Real-time geographical tracking data coordination",
-      "Highly interactive user community forums and timeline streams",
-      "Dynamic image optimization for media feed scaling"
+      "Product grid with category-based filtering engine",
+      "Interactive cart, wishlist, and secure checkout flow",
+      "50% OFF banner campaign with animated CTA blocks",
     ],
-    tags: ["React.js", "Express", "Firebase Auth", "Tailwind"],
-    style: "bg-zinc-900/60",
-    image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80"
+    tags: ["React.js", "Redux", "Tailwind CSS"],
+    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
+    accent: "#00FF94",
   },
   {
     id: 4,
-    title: "PartnerUp: Biz & Creator Match",
-    desc: "A structural contract marketplace letting enterprise clients deploy target project scopes and creators bid with secure parameters.",
+    title: "AI GST & Payroll Management System",
+    desc: "An AI-powered GST and payroll management system to automate salary calculations, compliance, and enterprise labour workflows.",
     features: [
-      "Bidding optimization matrix for contract management handlers",
-      "Integrated real-time system message update streaming",
-      "Complex relational schema tracking for client-influencer logs"
+      "Automated salary calculation and payroll structuring engine",
+      "GST compliance module aligned with evolving labour laws",
+      "Enterprise dashboard with live analytics & reporting",
     ],
-    tags: ["React", "Node.js", "SQL Server", "Tailwind CSS"],
-    style: "bg-zinc-900/60",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
-  }
+    tags: ["React.js", ".NET", "SQL Server", "AI"],
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
+    accent: "#7B61FF",
+  },
+  {
+    id: 5,
+    title: "AI-Powered School Management System",
+    desc: "A comprehensive AI-powered school management platform that simplifies academics, camera scanning, and class operations.",
+    features: [
+      "Open Camera Scanner for instant student ID recognition",
+      "Class details module with attendance automation",
+      "AI-driven analytics for academic performance tracking",
+    ],
+    tags: ["React.js", "AI", "Firebase", "OpenCV"],
+    image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80",
+    accent: "#FFB800",
+  },
 ];
 
 export default function Projects() {
   const [selectedId, setSelectedId] = useState(null);
-  const activeProject = REAL_MOBILE_PROJECTS.find(p => p.id === selectedId);
+  const active = PROJECTS.find((p) => p.id === selectedId);
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#050816] relative overflow-hidden min-h-screen">
-      <div className="absolute top-1/3 left-1/4 w-[50vw] h-[50vw] rounded-full bg-indigo-500/5 blur-[140px] pointer-events-none" />
-      
+    <section
+      id="projects"
+      className="py-24 px-4 sm:px-6 lg:px-8 aurora-bg relative overflow-hidden min-h-screen"
+    >
+      <div className="absolute inset-0 grid-overlay opacity-30 pointer-events-none" />
+      <div className="absolute top-1/3 left-1/4 w-[50vw] h-[50vw] rounded-full bg-[#7B61FF]/10 blur-[140px] pointer-events-none" />
+
       <div className="max-w-7xl w-full mx-auto relative z-10">
-        
-        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <h2 className="text-4xl sm:text-6xl font-black text-white tracking-tight">
-            Featured Projects
-          </h2>
-          <div className="h-1 w-24 bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#06B6D4] mx-auto mt-5 rounded-full" />
+          <motion.span
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="text-xs font-mono tracking-[0.3em] text-[#00F0FF] uppercase"
+          >
+            // Portfolio
+          </motion.span>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="text-4xl sm:text-6xl font-black text-white tracking-tight mt-3"
+          >
+            Featured <span className="gradient-text">Projects</span>
+          </motion.h2>
+          <div className="h-1 w-24 bg-gradient-to-r from-[#00F0FF] via-[#7B61FF] to-[#FF00E5] mx-auto mt-5 rounded-full" />
         </div>
 
-        {/* 2x2 Grid Showing Exactly 4 Projects */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-          {REAL_MOBILE_PROJECTS.map((project) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {PROJECTS.map((project, i) => (
             <motion.div
               key={project.id}
-              layoutId={`card-container-${project.id}`}
+              layoutId={`card-${project.id}`}
               onClick={() => setSelectedId(project.id)}
-              className={`rounded-3xl border border-white/5 overflow-hidden flex flex-col justify-between shadow-2xl transition-all duration-500 hover:border-white/20 group cursor-pointer ${project.style}`}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              whileHover={{ y: -8 }}
+              className="group relative rounded-3xl overflow-hidden border border-white/5 bg-[#12121A]/70 backdrop-blur-xl cursor-pointer"
+              style={{
+                boxShadow: `0 0 0 0 ${project.accent}00`,
+              }}
             >
-              
-              {/* Laptop Graphic Container Area */}
-              <div className="relative pt-12 px-6 flex flex-col justify-end items-center h-[280px] overflow-hidden bg-black/40 border-b border-white/5">
-                
-                {/* Laptop Display Bezel - Matches image_6d34bc.png on hover */}
-                <div className="relative w-[85%] h-[180px] bg-[#16161a] rounded-t-xl p-2 border-t-4 border-x-4 border-zinc-800/90 transition-all duration-500 ease-out transform perspective-1000 origin-bottom translate-y-2 scale-100 group-hover:translate-y-0 group-hover:scale-[1.05] group-hover:rotateX(4deg) overflow-hidden flex flex-col justify-between">
-                  
-                  {/* Internal Display Viewport */}
-                  <div className="relative w-full h-full bg-zinc-950 rounded-sm overflow-hidden border border-black/40">
-                    <img 
-                      src={project.image} 
-                      alt={project.title} 
-                      className="w-full h-full object-cover object-top filter brightness-90 group-hover:brightness-100 transition-all duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.05] pointer-events-none" />
-                  </div>
-                  
-                  <div className="absolute top-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-zinc-700 rounded-full" />
-                </div>
-
-                {/* Laptop Keyboard Deck Base */}
-                <div className="relative w-full h-3 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 rounded-t-sm shadow-xl z-20 border-t border-white/10 transition-transform duration-500 ease-out transform translate-y-2 group-hover:translate-y-0">
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-1 bg-zinc-950 rounded-b-md" />
-                </div>
-
-                <div className="absolute top-4 left-4 flex space-x-1 bg-black/40 backdrop-blur-md p-1.5 rounded-lg border border-white/5">
-                  <Smartphone className="w-3.5 h-3.5 text-zinc-400" />
+              {/* Image */}
+              <div className="relative h-56 overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 brightness-75 group-hover:brightness-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] via-transparent to-transparent" />
+                {/* Accent glow line */}
+                <div
+                  className="absolute bottom-0 left-0 right-0 h-[2px] opacity-60"
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${project.accent}, transparent)`,
+                  }}
+                />
+                <div className="absolute top-4 right-4 p-2 bg-black/50 backdrop-blur-md rounded-lg border border-white/10">
+                  <ExternalLink className="w-4 h-4 text-white" />
                 </div>
               </div>
 
-              {/* Text Body Metadata */}
-              <div className="p-6 bg-transparent">
-                <h3 className="text-xl font-bold mb-2 tracking-tight text-white transition-colors group-hover:text-cyan-400">
+              {/* Body */}
+              <div className="p-6">
+                <h3
+                  className="text-xl font-bold mb-2 tracking-tight text-white transition-colors"
+                  style={{ transitionProperty: 'color' }}
+                >
                   {project.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-zinc-400 line-clamp-2">
+                <p className="text-sm leading-relaxed text-zinc-400 line-clamp-2 mb-4">
                   {project.desc}
                 </p>
-                
-                <div className="flex flex-wrap gap-1.5 pt-4">
-                  {project.tags.slice(0, 3).map((tag, i) => (
-                    <span key={i} className="text-[11px] font-mono bg-white/5 px-2.5 py-1 rounded text-zinc-400 border border-white/5">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tags.slice(0, 3).map((tag, idx) => (
+                    <span
+                      key={idx}
+                      className="text-[10px] font-mono px-2 py-1 rounded border"
+                      style={{
+                        color: project.accent,
+                        borderColor: `${project.accent}33`,
+                        background: `${project.accent}10`,
+                      }}
+                    >
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
 
+              {/* Hover glow */}
+              <div
+                className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+                style={{ boxShadow: `0 0 40px ${project.accent}33, inset 0 0 40px ${project.accent}11` }}
+              />
             </motion.div>
           ))}
         </div>
 
-        {/* Dynamic Expansion Modal Popup Engine */}
+        {/* Modal */}
         <AnimatePresence>
-          {selectedId && activeProject && (
+          {selectedId && active && (
             <>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -148,64 +185,75 @@ export default function Projects() {
                 onClick={() => setSelectedId(null)}
                 className="fixed inset-0 bg-black/85 backdrop-blur-md z-40 cursor-zoom-out"
               />
-
               <div className="fixed inset-0 flex items-center justify-center p-4 z-50 pointer-events-none">
                 <motion.div
-                  layoutId={`card-container-${activeProject.id}`}
-                  className="bg-[#0b0f26]/95 backdrop-blur-2xl border border-white/10 p-6 sm:p-8 rounded-2xl max-w-2xl w-full pointer-events-auto shadow-2xl relative overflow-hidden"
+                  layoutId={`card-${active.id}`}
+                  className="bg-[#0e0e18]/95 backdrop-blur-2xl border border-white/10 p-6 sm:p-8 rounded-2xl max-w-2xl w-full pointer-events-auto shadow-2xl relative overflow-hidden"
                 >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 blur-3xl rounded-full pointer-events-none" />
-                  
+                  <div
+                    className="absolute top-0 right-0 w-40 h-40 blur-3xl rounded-full pointer-events-none"
+                    style={{ background: `${active.accent}22` }}
+                  />
                   <button
                     onClick={() => setSelectedId(null)}
-                    className="absolute top-4 right-4 p-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-full text-white transition-colors"
+                    className="absolute top-4 right-4 p-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-full text-white transition-colors z-10"
                   >
                     <X className="w-5 h-5" />
                   </button>
 
-                  <h3 className="text-2xl font-black text-white mb-2 pr-8">
-                    {activeProject.title}
-                  </h3>
-                  
+                  <div className="rounded-xl overflow-hidden mb-5 border border-white/5">
+                    <img src={active.image} alt={active.title} className="w-full h-52 object-cover" />
+                  </div>
+
+                  <h3 className="text-2xl font-black text-white mb-2 pr-8">{active.title}</h3>
+
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {activeProject.tags.map((tag, idx) => (
-                      <span key={idx} className="text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded text-cyan-400">
+                    {active.tags.map((tag, idx) => (
+                      <span
+                        key={idx}
+                        className="text-[10px] font-mono px-2 py-0.5 rounded"
+                        style={{
+                          color: active.accent,
+                          border: `1px solid ${active.accent}44`,
+                          background: `${active.accent}10`,
+                        }}
+                      >
                         {tag}
                       </span>
                     ))}
                   </div>
 
                   <p className="text-zinc-300 text-sm sm:text-base mb-6 leading-relaxed">
-                    {activeProject.desc}
+                    {active.desc}
                   </p>
 
-                  <h4 className="text-xs font-mono text-[#06B6D4] uppercase tracking-wider mb-3">
-                    Architecture & Implementation Highlights
+                  <h4 className="text-xs font-mono text-[#00F0FF] uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <Layers className="w-3.5 h-3.5" /> Architecture Highlights
                   </h4>
                   <ul className="space-y-2.5 mb-6">
-                    {activeProject.features.map((feature, i) => (
+                    {active.features.map((f, i) => (
                       <li key={i} className="text-sm text-zinc-400 flex items-start space-x-2.5">
-                        <span className="text-emerald-500 mt-0.5 select-none">✔</span>
-                        <span className="leading-normal">{feature}</span>
+                        <span className="text-[#00FF94] mt-0.5 select-none">▸</span>
+                        <span className="leading-normal">{f}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="flex items-center gap-4 pt-4 border-t border-white/5">
-                    <a
-                      href="#"
-                      className="flex items-center space-x-2 bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:opacity-90 transition-all shadow-lg decoration-transparent"
-                    >
-                      <Globe className="w-4 h-4" />
-                      <span>Launch Interface</span>
-                    </a>
-                  </div>
+                  <a
+                    href="#"
+                    className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl font-bold text-sm text-[#0A0A0F]"
+                    style={{
+                      background: `linear-gradient(90deg, ${active.accent}, #7B61FF)`,
+                    }}
+                  >
+                    <Globe className="w-4 h-4" />
+                    <span>Launch Interface</span>
+                  </a>
                 </motion.div>
               </div>
             </>
           )}
         </AnimatePresence>
-
       </div>
     </section>
   );
