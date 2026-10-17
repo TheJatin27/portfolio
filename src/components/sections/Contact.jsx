@@ -28,9 +28,9 @@ export default function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
           <div className="md:col-span-2 space-y-4">
             {[
-              { icon: Mail, label: 'Email', value: 'jatin@example.com', color: '#00F0FF' },
-              { icon: Phone, label: 'Phone', value: '+91 XXXXX XXXXX', color: '#7B61FF' },
-              { icon: MapPin, label: 'Location', value: 'Uttar Pradesh, India', color: '#00FF94' },
+              { icon: Mail, label: 'Email', value: 'bestofbestsbob@gmail.com', color: '#00F0FF' },
+              { icon: Phone, label: 'Phone', value: 'SOON', color: '#7B61FF' },
+              { icon: MapPin, label: 'Location', value: 'Noida,Uttar Pradesh, India', color: '#00FF94' },
             ].map((c, i) => {
               const Icon = c.icon;
               return (
